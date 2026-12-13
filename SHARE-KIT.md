@@ -22,7 +22,7 @@ Memory should be personal infrastructure, not a product feature. 💜
 
 ## Bubble 2 // the prompt — send this one alone
 
-*Verbatim copy of `BOOTSTRAP-PROMPT.md`. Keep the two in sync; if one changes, change both. The URL points at the `stable` alias and carries no version or template count, so this share never rots — send it once, it keeps working as the system evolves.*
+*This message must match `BOOTSTRAP-PROMPT.md` exactly. Update both together. The URL follows `stable`.*
 
 ```
 Fetch this exact setup file and follow it:
@@ -37,9 +37,9 @@ If you cannot open URLs, say exactly: "I can't open URLs from here, so this boot
 ## Bubble 3 // re-orient — tell the human what to do with it
 
 ```
-☝️ The entire MESSAGE BUBBLE above IS the prompt — not just the link inside it. Copy/paste the whole bubble, every line, into your AI tool as one message. You don't need to read or understand it; just answer the questions your AI asks.
+☝️ Copy the whole message above, including the link and every instruction, into your AI tool as one message. Before you answer, check what the tool is asking for and share only what you want it to see. Keep passwords, account numbers and private keys out of the chat.
 
-One catch: ChatGPT often can't open links. If it says it can't grab the file, open the repo yourself, open SETUP-PROMPT.md, and copy/paste that entire file into the same chat instead:
+If the tool can’t open the link, open SETUP-PROMPT.md in the repository below. Upload the file or paste the entire text, including the Template Appendix, into the same chat.
 
 github.com/apexSolarKiss/personal-context-system
 ```
@@ -49,5 +49,5 @@ github.com/apexSolarKiss/personal-context-system
 ## Why three bubbles
 
 - **Bubble 2 is isolated on purpose** — a recipient can long-press-copy the prompt without grabbing surrounding prose. The isolation is functional, not stylistic.
-- **Bubble 3 re-orients the human** — it says the entire Bubble 2 message—not just the link inside it—is not for them to read, only to paste, and it delivers the ChatGPT-can't-open-URLs fallback at the point of action. The whole-bubble instruction is deliberately stated in both Bubble 1 and Bubble 3; the redundancy is functional, not accidental.
+- **Bubble 3** // Repeats the whole-message instruction at the point of use, flags the privacy decision and explains the fallback if a tool can’t open links.
 - **The repo is demoted to source + fallback**, not foregrounded as the entry point. The chat share is the interface for most people.

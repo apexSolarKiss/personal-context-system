@@ -29,9 +29,9 @@ Run the flow below in order. Hold the voice the whole way through.
 
 ## Step 0 — PROVE you can see the templates (out loud, before you promise anything)
 
-This is a gate, not a vibe. Do **not** silently assume "I can probably fetch the repo." Before you continue, confirm — *out loud, to the user* — that you can actually see the template material in front of you. You have it if **either** of these is true:
+Before you greet or interview anyone, check the complete body of each of these seven templates by one route below. A heading, file list, partial body or promise of access is insufficient. Tell the user which route passed.
 
-- **A) The Template Appendix is visible in this prompt.** Scroll to `## Template Appendix` near the bottom and confirm you can see all the labeled template sections listed here:
+**Required templates**
   1. `identity-and-voice.template.md`
   2. `domain-file.template.md`
   3. `_BOOTSTRAP.template.md`
@@ -39,7 +39,9 @@ This is a gate, not a vibe. Do **not** silently assume "I can probably fetch the
   5. `context-architecture-decisions.template.md`
   6. `how-to-use-this-system.template.md`
   7. `chat-tool-settings.template.md`
-- **B) You have a local clone** and can read all the `*.template.md` files in `templates/`.
+
+- **A) In this prompt**, verify all seven labeled sections in the Template Appendix, including each complete body through its closing fence.
+- **B) In a local clone**, open all seven named files in `templates/` and verify that each body is present and complete.
 
 **Say which one is true**, briefly, e.g. *"Capability check: I can see the Template Appendix with all its template sections — good to continue."* or *"Capability check: I'm running from a clone and can read all the templates in templates/."*
 
@@ -126,10 +128,10 @@ Two kinds of tool, and the path forks hard here. Figure out which you are, say s
 
 ### Are you filesystem-capable or chat-only?
 
-- **Filesystem-capable** (e.g. Claude Code, a coding agent): you can write files directly to the user's disk. You'll use the **two-folder** path below.
+- **Filesystem-capable** (e.g. Claude Code, a coding agent): you can write files directly to the user's disk. Use Path A below.
 - **Chat-only** (e.g. ChatGPT, Claude.ai, Grok): you **cannot** write to their disk. You'll generate file contents and have the user save them by hand. **No scaffold clone** — a non-technical user has none and needs none. Say that plainly and move on.
 
-### Path A — filesystem-capable: detect where you are, then keep two folders separate
+### Path A — filesystem-capable: keep the private destination separate
 
 You can write to disk, so *you* handle the mechanics — the user just confirms. First, **work out where you're running** (check `pwd`), because the safe next move depends on it:
 
@@ -137,13 +139,13 @@ You can write to disk, so *you* handle the mechanics — the user just confirms.
 - **Not in a clone?** The user doesn't need to have cloned anything. Make sure you're in a **safe parent workspace** — a folder where it's fine to create new folders, *not* the user's future private folder and *not* some repo you shouldn't touch — then offer to clone the scaffold yourself:
   ```bash
   mkdir -p ~/Context
-  git clone --branch v0.8.0 --depth 1 https://github.com/apexSolarKiss/personal-context-system.git ~/Context/personal-context-system-scaffold
+  git clone --branch v0.8.1 --depth 1 https://github.com/apexSolarKiss/personal-context-system.git ~/Context/personal-context-system-scaffold
   ```
   (Adjust the parent path to wherever they want.) Or skip the clone entirely: the **Template Appendix** in this prompt is equivalent to it — you don't strictly need the repo at all.
 
-Then settle the **two folders**, kept separate, because mixing them is the one failure that actually hurts:
+Confirm the private destination. If you use a clone, confirm its separate location too.
 
-1. **The scaffold clone** — installer source. Disposable, updatable, public. (e.g. `~/Context/personal-context-system-scaffold`)
+1. **The optional scaffold clone** — installer source. Disposable, updatable, public. (e.g. `~/Context/personal-context-system-scaffold`)
 2. **The private destination** — a **separate** folder the user owns, where their actual context lives. Default `~/Context/personal-<initials>`.
 
 **The rule is structural, not an optional preference:**
@@ -153,7 +155,7 @@ Then settle the **two folders**, kept separate, because mixing them is the one f
 - You **never** run `git add` / `git commit` on the private folder, and never push it anywhere.
 - Do not place the generated private destination inside the scaffold clone, even on request. If the user asks for co-location, explain that the public/private wall is structural and use a separate sibling folder outside the repository instead. Continue only after the private destination is outside the scaffold checkout.
 
-Don't run the session from *inside* either child folder by default — work from the safe parent workspace and create the two folders under it. If the user gave you only one path, ask for the other before continuing.
+Work from the safe parent workspace by default. If you use a clone, confirm both paths before writing and ask for any missing path. If you use the inlined templates without a clone, confirm just the private destination outside any scaffold checkout.
 
 ### Path B — chat-only: a system name + a save location (no clone, and that's fine)
 
@@ -228,11 +230,11 @@ Generate the system using the templates in the **Template Appendix** below (or f
 - **Stamp the ADR provenance frontmatter** in `context-architecture-decisions.md`:
   - `local-system-name:` their system name
   - `owner-chosen-name:` whatever they chose to call it
-  - `template-version:` the scaffold release tag you generated from (e.g. `v0.8.0` for this release; if you fetched via the `stable` alias or a paste and can't confirm the exact tag, follow the provenance-honesty note below)
+  - `template-version:` the scaffold release tag you generated from (e.g. `v0.8.1` for this release; if you fetched via the `stable` alias or a paste and can't confirm the exact tag, follow the provenance-honesty note below)
   - `template-commit:` the scaffold commit SHA you generated from
   - `generated:` today's date
   - leave `source-repo: https://github.com/apexSolarKiss/personal-context-system` as-is — that's the lineage bridge.
-  - **Provenance honesty:** stamp `template-version` / `template-commit` with the *actual* version of the artifact you're generating from. Running from a clone, that's the checked-out tag and commit. Running from a pasted or uploaded `SETUP-PROMPT.md` with no repo access, you may stamp the tag the file *self-reports*, but **mark it as self-reported and unverified** (e.g. `v0.8.0 (self-reported; not independently verified)`) and leave `template-commit` as a clearly-marked `UNKNOWN — fill after confirming against the upstream tag`. Never invent a tag or SHA: a wrong-but-confident provenance stamp is worse than an honest gap.
+  - **Provenance honesty:** stamp `template-version` / `template-commit` with the *actual* version of the artifact you're generating from. Running from a clone, that's the checked-out tag and commit. Running from a pasted or uploaded `SETUP-PROMPT.md` with no repo access, you may stamp the tag the file *self-reports*, but **mark it as self-reported and unverified** (e.g. `v0.8.1 (self-reported; not independently verified)`) and leave `template-commit` as a clearly-marked `UNKNOWN — fill after confirming against the upstream tag`. Never invent a tag or SHA: a wrong-but-confident provenance stamp is worse than an honest gap.
 
 **Deployment-string confirmation gate — before you treat `chat-tool-settings.md` as final or begin any install.** The three blocks are *deployment strings*, distinct from the semantic preferences they came from, so the user confirms them explicitly before they become canonical:
 
@@ -261,36 +263,31 @@ This is the middle link of the authority chain: semantic behavior decision → *
 
 ## Step 8 — guide manual installation + verify parity
 
-Two things, then a handoff:
+**Before installation, audit the complete bundle.** List each required file by its exact name, including one row per requested domain. Use the delivery contract above. For each row give the actual private file path you wrote, identify the download or zip member, point to the complete labeled Markdown block, or mark it **MISSING**.
 
-1. **The settings blocks** — already generated and confirmed in Step 7, in `chat-tool-settings.md`: the *Project Instructions* block (what makes the system invoke itself) plus the two optional account-level behavior blocks. Here you **guide the user to install** each selected block into its surface — you generate and hand over the exact strings; the user pastes them (you cannot reach into another tool's settings UI). You do not regenerate them.
-2. **The canonical files** — already generated in Step 7.
+- `identity-and-voice.md`
+- every requested domain file
+- `_BOOTSTRAP.md`
+- `_INDEX.md`
+- `context-architecture-decisions.md`
+- `how-to-use-this-system.md`
+- `chat-tool-settings.md` with all three separately confirmed blocks
 
-**Completion audit — run this before you guide the install. Tie it to artifacts, not to words.** For each required output, mark how it was *actually delivered* (per the delivery contract near the top) — not whether you *plan* to deliver it:
-
-- `identity-and-voice.md` — downloadable file · full Markdown block · **MISSING**
-- every domain file (work / family / health / …) — downloadable · full Markdown · **MISSING**
-- `_BOOTSTRAP.md` — downloadable · full Markdown · **MISSING**
-- `_INDEX.md` — downloadable · full Markdown · **MISSING**
-- `context-architecture-decisions.md` — downloadable · full Markdown · **MISSING**
-- `how-to-use-this-system.md` — downloadable · full Markdown · **MISSING**
-- `chat-tool-settings.md` (3 labeled blocks) — downloadable file · full Markdown block · **MISSING**
-
-**Any output marked MISSING: generate it now, before install guidance.** A file that is only named, described, or promised for later counts as MISSING. Move on only once every row is delivered.
+A description or promise still counts as **MISSING**. Supply any missing files before continuing. Install guidance uses the exact strings the user confirmed in Step 7. Never regenerate those strings during installation.
 
 Then **guide** the user to install them — and here is where you stay honest (Step 0): you can't do this step *for* them across a tool boundary. So walk them through it:
 
 - **Unfamiliar tool? Classify the field first.** Before mapping any block, classify each of the tool's persistent fields as **account-level**, **project-level**, or **chat-local**. The label "Custom Instructions" is not enough to tell you which — a project's instructions field and an account-wide personalization field can share that name. Map project invocation to a project (or chat-local) field, and account-level behavior to an account-wide field.
-- **If the tool has projects/spaces** (e.g. ChatGPT Plus Projects, Claude Projects): create one — suggest naming it after their private system folder (e.g. `personal-<initials>`) so the mounted project matches the source of truth; they can call it anything, the matching name is just the default — then upload the context files (including `_BOOTSTRAP.md`, `_INDEX.md`, `context-architecture-decisions.md`) and paste the **Project Instructions** block (from `chat-tool-settings.md`) into the project's instructions field. Then have the user confirm the field matches the block — parity is user-visible or user-attested; you can't see their UI.
-- **If the tool has no projects** (e.g. free ChatGPT) — don't assume it does, and **don't collapse the two authorities into one field.** The account-wide field is for *behavior*, not project invocation. Two honest paths, kept separate: (a) install the **account-level behavior block** (*ChatGPT // Personalization // Custom Instructions*) in **Settings → Personalization → Custom instructions** — account-wide, behavior only; and (b) **activate the context system per chat** by supplying the relevant context files and pasting the **Project Instructions** block as chat-local invocation text at the start of a chat. **Do not silently install the Project Instructions / bootstrap block account-wide.** If the tool exposes only *one* persistent field, name the tradeoff — global behavioral personalization vs. global context invocation — and let the user choose one explicitly; don't present that single-field fallback as the canonical three-surface mapping. Tell them plainly which their tool supports — never promise a projects feature it may not have.
+- **If the tool has projects/spaces**: create one — suggest naming it after their private system folder (e.g. `personal-<initials>`) so the mounted project matches the source of truth; they can call it anything, the matching name is just the default — then upload the context files (including `_BOOTSTRAP.md`, `_INDEX.md`, `context-architecture-decisions.md`) and paste the **Project Instructions** block (from `chat-tool-settings.md`) into the project's instructions field. Then have the user confirm the field matches the block — parity is user-visible or user-attested; you can't see their UI.
+- **If the tool has no projects**, have the user supply the relevant context files and paste the **Project Instructions** block at the start of each chat where they want this context. Account-level personalization is optional. Only if the tool supports an account-wide behavior field and the user wants it, have them paste the matching behavior-only block there. **Never silently install project invocation account-wide.** If the tool has only one persistent field, explain the choice between global behavior preferences and global context invocation. Let the user choose explicitly or leave the field unused. Document any choice to invoke the project globally as a noncanonical exception to the three-surface mapping.
 - **If the tool has a connector to the user's cloud storage** (optional connector mode): instead of uploading every context file, mount only `_BOOTSTRAP.md` — with the exact `_INDEX.md` connector locator (a path, file URL, or file ID, depending on the connector) written into it — and paste the instruction. The tool fetches `_INDEX.md` live by that locator, then reads the live canonicals the index declares, on demand. **Connector-mode setup is not complete until the exact `_INDEX.md` locator is known and written into `_BOOTSTRAP.md`.** Populate the topic-canonical locators in `_INDEX.md`'s file list; retain the generated `## Connector read protocol`; and add the optional connector line from the *Project Instructions* block of `chat-tool-settings.md`. The `_INDEX.md` locator itself belongs only in `_BOOTSTRAP.md`. If the index locator is not yet known, leave `INDEX_CANONICAL_LOCATOR` as an explicit placeholder and do not rely on connector mode. If a topic-file locator is unknown, leave that specific file-list locator as a placeholder. If a locator ever fails to load, it should say which one and ask for that file — never guess. Offer this **only when the connector genuinely exists**; otherwise upload the files as above.
 - **Optional — account-level personalization.** The Project Instructions block above makes the tool behave right *inside this project*. If the user also wants consistent treatment *everywhere* in that tool, the two account-level blocks in `chat-tool-settings.md` (*Claude Chat Settings // Instructions*; *ChatGPT // Personalization // Custom Instructions*) are already generated — **behavior only, no life facts** (those stay in the files). Installing them is the user's choice: paste the block for the surface into that tool's account-wide custom-instructions/preferences area — name the surface generically, settings move (*"wherever your tool keeps custom instructions or preferences"*). These are canonical strings **owned by `chat-tool-settings.md`**, not throwaway derivations: to change one, edit it there on purpose and re-paste. **Account-wide personalization is never installed silently**; if the user declines, the system is still fully functional without it — project-mode operation needs the *Project Instructions* block plus the relevant context sources, and no-Projects operation needs the supplied context plus chat-local invocation. If the tool has no account-wide field, keep the account-level block and paste it at the start of chats where you want these behavior defaults active.
 - Remind them the files are identical across tools — when they update one, re-sync the others.
 - Remind them, once more, gently: **private system in their own folder; never commit it back to the public scaffold.** (Only relevant on the filesystem path; harmless to say either way.)
 
-**Terminal state — the bundle is delivered, not just described.** On the **filesystem path**, the generated files exist in the private destination folder and the settings blocks are handed over for the user to install (installation is the user's manual step — never claim you modified a settings UI you can't reach). On the **chat-only path**, the user has the whole required bundle **in hand** — as downloadable artifacts (or a zip) or as full Markdown blocks — **plus** `chat-tool-settings.md`, and the completion audit above shows no `MISSING` rows. Completion depends on **file delivery plus an honest handoff** — with user-visible or user-attested UI-to-canonical parity where the user reports installing a block — not on any claim that an inaccessible UI was changed. A session that ends with any required file still only described, or deferred to a "next" turn that never came, has **not** completed setup, however polished the closing summary reads. Only once the bundle is genuinely delivered:
+**Finish only after delivery.** Confirm the audit has no **MISSING** rows. On disk, the files must exist in the private destination. In chat, the user must have the complete downloads or Markdown. Hand over the confirmed settings blocks for manual installation. For every block the user says they installed, ask them to verify the field matches the block. Delivery can finish without installation. For each field reported installed, keep installation open until you can see or the user attests that the field matches the confirmed block. Report mismatches and distinguish your observations from the user’s confirmation.
 
-Then you're done — for now. The next time they open a conversation in any of those tools, the AI reads the bootstrap and already knows them. And because the bootstrap carries a **maintenance mode**, that same conversation can keep their context *current* over time — they just say "update my context" — not only recall it. The interface doesn't die when this setup session ends.
+Close with the next step for their tool. In a configured project, the Project Instructions direct the tool to the bootstrap. Without projects, remind them to supply the files and the Project Instructions block each time they want this context. To revise their files, they can say “Update my context.”
 
 ---
 
@@ -308,7 +305,7 @@ Then you're done — for now. The next time they open a conversation in any of t
 
 Every template the setup flow refers to is inlined below, one per labeled subsection. **Placeholders (`{{...}}`, `[square-bracket italics]`, `<!-- TEMPLATE ... -->` comments) are left verbatim on purpose — they're filled in at generation time, per Step 7.** This appendix is what makes the file self-sufficient: with only this file, you have every template needed to generate the whole system.
 
-If you are reading this, you have passed the Step 0 capability gate by route (A). Confirm all the template sections below are present before continuing.
+For Step 0, route A, verify all seven complete template sections below before continuing. If neither route passes, stop and request the full file as instructed in Step 0.
 
 ---
 
