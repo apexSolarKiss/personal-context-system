@@ -2,160 +2,71 @@
 
 ![personal-context-system banner](personal-context-system-banner.jpeg)
 
-**`personal-context-system` is the public, ASK-origin scaffold for building a tool-agnostic, durable personal context system. It does NOT contain anyone's private personal context.**
+**Keep your context across AI tools.** The setup prompt asks how you work, how you like to communicate and what you want an AI tool to know about you. It turns your answers into plain Markdown files you can edit and take to another tool.
 
-When you provide the setup prompt to your AI tool, your generated context system lands in a private folder you own — by default `personal-<YOUR-INITIALS>`, or any name you choose — separate from this scaffold. **Never commit your private context back to this repo.**
+This public repository contains the setup prompt and generic templates. **Keep your answers and generated files in a private folder outside the repository. Never commit them here.** Share only what you want a tool to see. Leave out passwords, private keys, full account numbers and sensitive records.
 
----
+## Start here
 
-## Just want to try it?
+1. Open [`SETUP-PROMPT.md`](https://raw.githubusercontent.com/apexSolarKiss/personal-context-system/stable/SETUP-PROMPT.md) and save the file. That one plain-text file includes all seven templates.
+2. Attach it to a new chat and send **“Follow this file.”** If the tool rejects `.md`, rename a copy to `SETUP-PROMPT.txt`. If you can’t attach files, paste the entire contents, including the Template Appendix.
+3. The tool should confirm that it can see all seven templates and ask whether you want to continue. If any templates are missing, supply the complete file before answering the interview questions.
 
-Paste this into ChatGPT, Claude, or any AI chat — that is the whole start. No GitHub account, no install, no terminal:
+You don’t need a GitHub account, a terminal or a clone of this repository. If your tool can open links, you can also paste the full text of [`BOOTSTRAP-PROMPT.md`](BOOTSTRAP-PROMPT.md). If that fails, attach or paste the full setup file.
 
-```
-Fetch this file and follow it:
-https://raw.githubusercontent.com/apexSolarKiss/personal-context-system/stable/SETUP-PROMPT.md
-If you can't open URLs, tell me and I'll paste the file in instead.
-```
+## What you get
 
-If the tool can't open links (e.g. ChatGPT without browsing), download [`SETUP-PROMPT.md`](SETUP-PROMPT.md) and upload that file to the chat instead — it carries everything inline.
+Your private folder holds `identity-and-voice.md` and one file for each topic you choose. For example, a writing project could use your editing preferences and `work.md` while leaving your household notes out.
 
-*Want to understand what it is before you run it? Keep reading.*
+| Where you run setup | How you receive your files |
+|---|---|
+| Chat, such as ChatGPT or Claude | Save the downloads or zip. If the tool can’t create downloads, save each labeled Markdown block as plain text with its exact filename. |
+| A tool with file access, such as Claude Code or Codex | Start in a safe parent folder. Confirm a separate private destination such as `~/Context/personal-JD`. The tool can write there directly. A clone is optional. |
 
----
+The complete set also includes `_BOOTSTRAP.md`, `_INDEX.md`, `context-architecture-decisions.md`, `how-to-use-this-system.md` and `chat-tool-settings.md`. Review the exact settings text before you approve it. Check that you have every file before installing anything.
 
-## Start here: provide the setup prompt
+## Use your files
 
-A single entry action works across tools: **provide the setup prompt.** The prompt detects the environment, chooses the right path, and guides the setup from there.
+**In a project** // Upload `_BOOTSTRAP.md`, `_INDEX.md`, the architecture decisions, your voice file and the topic files you want the project to use. Paste the **Project Instructions** block from `chat-tool-settings.md` into the project’s instructions.
 
-You do not need to understand GitHub, clone a repo, or choose a tool-specific workflow before starting. The setup prompt carries every template it needs inline, so one file is enough.
+**In a single chat** // If your tool has no projects, supply the same files and paste the Project Instructions block at the start of each chat where you want this context.
 
-**Universal start**
+**With a cloud connector** // If your project can read your private Dropbox or Drive folder, you can keep just `_BOOTSTRAP.md` in the project. Put the exact location of `_INDEX.md` in the bootstrap, list the other file locations in the index and include the connector line in Project Instructions. If access fails, ask which file the tool couldn’t read and supply a current copy. Resume live reads and remove the temporary copy when access returns.
 
-1. Download [`SETUP-PROMPT.md`](SETUP-PROMPT.md).
-2. Attach or upload the file to your AI tool.
-3. If file upload is not available, open the file and paste its full contents into the prompt composer.
+**On disk** // A tool with access to your private folder can read `_BOOTSTRAP.md` there and follow the index to the relevant files.
 
-**Concretely, in ChatGPT:** start a new chat, click the attach button, upload `SETUP-PROMPT.md`, and send a short message like “follow this.” No GitHub account, terminal, or clone required — uploading the one file is the whole start.
+**Account settings are optional.** The Claude and ChatGPT account blocks cover behavior only. Keep personal facts in your files. You paste each chosen block into its named field and check that the text matches. Keep `chat-tool-settings.md` for reference and leave it out of project sources.
 
-If a tool rejects `.md`, rename a copy to `SETUP-PROMPT.txt` and upload that instead. The content is plain text.
+When something changes, say **“Update my context.”** Review the proposed edit, save it to your own folder and refresh any uploaded copies.
 
-For URL-capable tools, use [`BOOTSTRAP-PROMPT.md`](BOOTSTRAP-PROMPT.md). It contains the pinned setup URL and tells the tool what to do if URL access fails.
+## Inside the repository
 
-The prompt then interviews you, generates your private context files, and guides installation into the AI tools you choose.
+- [`SETUP-PROMPT.md`](SETUP-PROMPT.md) contains the interview, templates and installation guide. [`SHARE-KIT.md`](SHARE-KIT.md) gives you a short way to send the setup prompt to someone else.
+- [`templates/`](templates/) holds the same seven templates as separate files for maintainers and tools with file access. The generated filenames drop `.template`.
+- The [architecture decisions](templates/context-architecture-decisions.template.md) explain how the files work together and record their origin. [*Crossing the Wall*](https://atomicspacekitten.substack.com/p/crossing-the-wall) tells the story behind the public and private folders. Separate folders make the boundary visible. A tool can still reach any file its permissions allow.
 
----
+## Release + upgrades
 
-## What each tool does with it
+**Current release** // [`v0.8.1`](https://github.com/apexSolarKiss/personal-context-system/tree/v0.8.1). This patch clarifies the template check, the optional clone, file delivery and how to use your context in a new chat. Use the setup file at that tag to reproduce this version. The download above follows `stable`.
 
-The entry action is the same across tools: provide the setup prompt. What differs is how the prompt can continue once it has the file.
+Earlier systems still work. No migration is required. Since v0.8.0 the system distinguishes context, instructions and historical records. One folder remains the default. You can separate those roles later and reverse that choice. Keep generated files outside the public checkout, even if you use a clone for setup.
 
-| Tool | User action | What the prompt does |
-|---|---|---|
-| **ChatGPT** / chat-only tools | Attach/upload `SETUP-PROMPT.md`, or paste the full contents if upload is unavailable | Interviews you and returns generated files as downloads or one labeled file at a time |
-| **Claude.ai / Grok** | Attach/upload `SETUP-PROMPT.md`, or use `BOOTSTRAP-PROMPT.md` if URL fetch works | Fetches the pinned setup prompt when possible; otherwise asks for upload/paste |
-| **Claude Code / Codex** | Start a session in a safe workspace folder and provide `SETUP-PROMPT.md` or `BOOTSTRAP-PROMPT.md` | Detects the working folder, clones the scaffold only if useful, keeps scaffold and private folders separate, and writes files to disk |
-| **Connector-capable chat/project tools** (a Dropbox/Drive connector on your plan) | Same entry as above, then *optionally* keep canonicals in cloud storage and give the project just `_BOOTSTRAP.md`, which carries the exact `_INDEX.md` locator | Sets up the bootstrap with the index locator; the tool fetches the index and canonicals live through the connector, and asks for upload/paste if connector access fails |
+<details>
+<summary>Optional settings upgrade for systems built with v0.6.0 or earlier</summary>
 
-Attach/upload of the one self-contained `SETUP-PROMPT.md` is the supported floor everywhere; URL fetch and clone are conveniences on top, never prerequisites. In standard ChatGPT setup in particular, do not depend on URL fetching, repo traversal, or a GitHub connector.
+Ask your tool to follow the migration in Step 5 of the setup prompt.
 
----
+1. Create `chat-tool-settings.md` in your private folder. Keep your existing bootstrap text as the Project Instructions block. Generate the two behavior-only account blocks from confirmed preferences in `identity-and-voice.md`. Review and confirm all three strings separately.
+2. If the bootstrap is in an account field, move it to project instructions or use it per chat, then remove it from the account field. Keep it global only if you explicitly choose and document a single-field exception.
+3. List the settings file under deployment in `_INDEX.md`, update the owner’s manual where applicable and keep any old `project-instructions.md` as history. Install only your chosen blocks and verify each field.
 
-## Connector-backed canonical folder (optional)
+</details>
 
-If your AI tool can connect to cloud storage such as Dropbox or Google Drive, you can keep your context files in that cloud folder; the AI project keeps only `_BOOTSTRAP.md`, which carries the exact locator for the live `_INDEX.md` map.
+The scaffold is feature-complete. Maintenance covers bug fixes, compatibility and required updates to shared repository instructions.
 
-In that mode the AI project doesn't store the index or any canonical as an uploaded copy. It keeps only `_BOOTSTRAP.md`, which carries the exact `_INDEX.md` locator; at the start of a conversation the AI reads `_BOOTSTRAP.md`, fetches `_INDEX.md` live by that locator, then fetches the relevant canonicals live through the connector. Neither the index nor the canonicals go stale inside a project — **keep only the bootstrap in the project; fetch the index and canonicals live.**
+## Provenance + license
 
-If the connector is unavailable, blocked, or missing from your tool or plan, fall back to uploading the relevant files (or the self-contained setup prompt). Don't let the AI guess from memory. **Connector mode is optional; the upload floor above always works.**
-
----
-
-## Scaffold vs. your private system (read this first)
-
-This repo and the system you build from it are two different things, and they live in two different places:
-
-| | `personal-context-system` (this repo) | Your private system |
-|---|---|---|
-| **What it is** | The public scaffold: architecture, templates, and the setup prompt. | Your actual life-context: identity, voice, domains. |
-| **Who owns the content** | Apex Solar Kiss (the method artifact). | You. |
-| **Where it lives** | A clone of this repo, or the single `SETUP-PROMPT.md` file — installer source, disposable, updatable. | A **separate** place you own: a local folder (e.g. `~/Context/personal-<initials>`) for filesystem tools, or wherever you save the generated files for chat-only tools. |
-| **Commit to this repo?** | Yes — it's public source. | **Never.** It is private and lives outside this repo. |
-
-For filesystem agents, any scaffold clone is installer source, not the private destination. If the setup flow uses a clone, it asks for a separate private path and refuses to write private content into the scaffold clone. If no clone is used, the self-contained setup prompt is still enough. For chat-only tools there is no clone at all: you just pick a private system name/folder label and a place to save the generated files.
-
----
-
-## What this is
-
-A way to give any AI tool — Claude, ChatGPT, whatever comes next — a consistent, persistent understanding of you (your work, your voice, your context, what to surface, what to handle carefully) without re-establishing it in every conversation.
-
-The core idea: **you are not building "memory" for one AI tool. You are building durable context that you own, and AI tools are rendering environments that consume it.** Tools come and go; your files persist. Drop your files into any tool, paste one short instruction, and it understands you immediately.
-
-The mechanism is a small set of Markdown files plus a "bootstrap" pattern that makes the same files work reliably across tools. The full rationale is in [`templates/context-architecture-decisions.template.md`](templates/context-architecture-decisions.template.md) (the architecture decision record).
-
-The **architecture** is the design logic, documented in the ADR. The **system** is what the setup prompt generates. The **repo** is the scaffold that delivers both.
-
----
-
-## What's in here
-
-```text
-README.md            // this file — public orientation
-SETUP-PROMPT.md      // the one self-contained deliverable: full setup flow + all templates inlined
-BOOTSTRAP-PROMPT.md  // tiny hand-deliverable: a stable-aliased URL + fetch instruction you can text to someone
-SHARE-KIT.md         // ready-made three-bubble chat share — the real first-touch surface
-templates/           // the genericized payload (.template suffix kept in the repo)
-  context-architecture-decisions.template.md   // the ADR — why the system is shaped this way
-  _BOOTSTRAP.template.md                        // AI-facing entry point (read-first)
-  _INDEX.template.md                            // master file map + retrieval protocol
-  chat-tool-settings.template.md                // canonical paste-ins: project + two account-level surfaces
-  identity-and-voice.template.md                // the one always-read file (portable "memory")
-  domain-file.template.md                       // copyable skeleton for any life domain
-  how-to-use-this-system.template.md            // owner-facing operating manual
-```
-
-`SETUP-PROMPT.md` inlines all its templates in its **Template Appendix**, so a paste or upload of that one file carries the entire payload. The `templates/` directory is the modular maintainer / filesystem-agent source. The setup flow writes **clean final filenames** (no `.template`) into your private folder or output. The `.template` suffix stays here in the scaffold.
-
----
-
-## The boundary that matters
-
-A durable-context system is only safe if the public part and the private part never mix:
-
-- **Public (this repo):** generic templates and a setup prompt. No real names, no private specifics.
-- **Private (your folder / your saved files):** your actual context. Lives in its own place, never committed back here.
-
-The setup prompt is built to keep that line structural, not just a good intention — for filesystem agents, separate paths, a refusal to write private content into the clone, and no automatic commits of your private folder; for chat-only tools, a private system name and a save destination that is never this repo. If you only remember one thing: **your context is yours and lives with you; this repo is just the installer.**
-
----
-
-## Upgrading an existing system (v0.6.0 → v0.7.0)
-
-Systems generated from v0.6.0 and earlier remain valid — nothing you built is broken, and the account-level split is **opt-in**. Account-wide personalization is never turned on for you automatically; upgrading is a set of choices you make, not a migration done to you. To adopt the new three-surface settings model in an existing system:
-
-1. **Create `chat-tool-settings.md`** in your private folder — or ask any tool that already has your context to *"update my context: add chat-tool-settings"*.
-2. **Carry your existing bootstrap paste-in forward** as the *Project Instructions* block — it is unchanged.
-3. **Generate the two account-level blocks** (Claude account instructions; ChatGPT Personalization) from your confirmed `identity-and-voice.md` preferences — **behavior only, no life facts**. Confirm the exact strings before you treat the file as final.
-4. **Reconcile your existing meta files:** add the deployment-only entry for `chat-tool-settings.md` to your `_INDEX.md`, and add the surface map to your owner manual (`how-to-use-this-system.md`) where appropriate.
-5. **Disposition any bootstrap text already installed account-wide.** v0.6.0 let no-Projects users paste the bootstrap invocation into an account-wide Custom Instructions field. If yours is there: move it to a **project** instructions field or use it chat-locally where those surfaces exist; **remove it from the account-wide behavior field** when you adopt the canonical mapping; retain it globally only through an explicit single-field fallback you mark as noncanonical.
-6. **Install only the surfaces you choose.** Account-level personalization stays optional; the system runs without it — project-mode needs the *Project Instructions* block plus your context sources, no-Projects mode needs supplied context plus chat-local invocation.
-7. **Verify parity** between each pasted settings field and its block.
-8. **Keep any old `project-instructions.md` as history** — don't rewrite it to look current; it is lineage.
-
----
-
-## Provenance + License
-
-This scaffold is published by **apex solar kiss** — <https://github.com/apexSolarKiss/personal-context-system>. The name is a generic literal — it names the artifact class, legible on sight; apex solar kiss / ASK origin is carried by the `apexSolarKiss/` owner namespace and the ADR provenance frontmatter, not by the repo name. The repo carries the *method*; your generated system carries your *content* and links back here only by provenance, not by name.
-
-Generated systems stamp this lineage into their ADR frontmatter (`source-repo`, `template-version`, `template-commit`, `generated`) so a future tool — or future you — can trace where the architecture came from.
-
-For the rationale and the trust-boundary story behind this scaffold, read [*Crossing the Wall*](https://atomicspacekitten.substack.com/p/crossing-the-wall).
-
-**This release:** `v0.8.0` — artifact roles, optional plane separation, and a structural public/private wall (minor; backward-compatible — systems generated from `v0.7.0` and earlier remain valid; this release requires no migration). This tagged release consolidates three user-facing changes since `v0.7.0`. The three **artifact roles** are named explicitly. A flat system remains the default and needs no justification; plane separation is an **opt-in, instance-owned, reversible** choice when volume earns it. The setup flow's public/private rule becomes **structural**: the generated private destination is never placed inside the scaffold clone, and the previous explicit-override path into the clone is removed. The wall's own description is also corrected — folder separation defines the boundary and makes it auditable, while a tool *cannot* reach past it only where that tool is actually confined to the path-scoped grant. Maintainer-side, the repository installed its resolved execution-protocol carrier and re-synced it four times; that governs work on this scaffold only and is not inherited by generated private systems. `templates/` and the self-contained `SETUP-PROMPT.md` (with its inlined Template Appendix) remain reconciled. Release closure creates the annotated `v0.8.0` tag on this commit and fast-forwards `stable` to the same commit; pin to a version tag explicitly for reproducible use.
-
----
+Published by [apex solar kiss](https://github.com/apexSolarKiss/personal-context-system). Your system’s architecture record identifies the source repository, template version, commit and generation date. Setup flags any version or commit it can’t verify.
 
 Copyright 2026 Andrew S Klug // ASK
 
