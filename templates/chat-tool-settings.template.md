@@ -34,13 +34,13 @@ A change to your semantic behavior (`identity-and-voice.md`) does not silently r
 *Project-scoped invocation. Paste into: **ChatGPT** Project → gear icon → Project instructions; **Claude** Project → Custom Instructions field. This is the block that makes the system invoke itself — it is not account-level personalization.*
 
 ```
-At the start of every conversation in this project, read _BOOTSTRAP.md from the project files first, and follow the read order and rules it specifies — including its maintenance mode when you want to update your context. The context files named by _INDEX.md are the source of truth: they may be uploaded project files, local files, or connector-backed canonicals. Apply the voice + style conventions described in identity-and-voice.md.
+At the start of each conversation, read the approved _BOOTSTRAP.md first and follow its read order and maintenance rules. Use only the files I approve here. Check with me before reading a file if my choice is unclear. Apply the approved identity-and-voice.md preferences. Never use chat-tool-settings.md as a context source.
 ```
 
 **Cloud-connector mode — add this line only** if your canonicals live in Dropbox/Drive and this tool has a connector to them:
 
 ```
-Follow the exact _INDEX.md locator that _BOOTSTRAP.md declares: fetch _INDEX.md live by that locator (do not assume the index is already mounted), then read the live canonicals it names by exact locator before substantive work; if the connector fails or a locator is missing, say which one and ask me to upload or paste that file — don't guess from memory.
+Fetch the approved _INDEX.md live at the exact locator in _BOOTSTRAP.md. Before substantive work fetch only relevant, approved files by their exact locators. If a read fails, identify the file and ask for an approved temporary copy. Never guess. Resume live reads on recovery and flag any differences before I remove temporary copies.
 ```
 
 ---

@@ -39,9 +39,9 @@ If you cannot open URLs, say exactly: "I can't open URLs from here, so this boot
 ```
 ☝️ Copy the whole message above, including the link and every instruction, into your AI tool as one message. Before you answer, check what the tool is asking for and share only what you want it to see. Keep passwords, account numbers and private keys out of the chat.
 
-If the tool can’t open the link, open SETUP-PROMPT.md in the repository below. Upload the file or paste the entire text, including the Template Appendix, into the same chat.
+If the tool can’t open the link, open the same link in your browser and save SETUP-PROMPT.md. Upload the file or paste its entire text, including the Template Appendix, into the same chat. If you need the repository view, use the stable copy below.
 
-github.com/apexSolarKiss/personal-context-system
+github.com/apexSolarKiss/personal-context-system/blob/stable/SETUP-PROMPT.md
 ```
 
 ---

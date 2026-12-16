@@ -10,7 +10,7 @@ A way to give any AI tool a consistent, persistent understanding of you — your
 
 Four layers:
 
-1. **Context files** in an offline folder you own (durable backup) and uploaded into each AI tool's project (where the AI reads them).
+1. **Context files** in a folder you own. Choose the subset each project or chat may use.
 2. **A bootstrap file** (`_BOOTSTRAP.md`) the AI reads first in every conversation — it directs the read order.
 3. **The Project Instructions block** (from `chat-tool-settings.md`) pasted into a tool's **project** instructions field — or supplied as chat-local invocation where the tool has no projects — telling the AI to read the bootstrap (works around tools that don't auto-load files). This is project invocation, not account-wide personalization.
 4. **Optional account-level behavior blocks** (from `chat-tool-settings.md`) installed in a tool's account-wide custom-instructions/preferences field for cross-tool behavioral consistency — **behavior only, no life facts**, and kept lean. Where a tool has no such field, the `identity-and-voice.md` context file carries the same behavioral load.
@@ -44,17 +44,17 @@ Most files here are **durable context** — things that are true about you. Two 
 
 ### Optional: cloud-connector mode (Dropbox / Google Drive)
 
-If your AI tool can connect to your cloud storage, you have a cleaner option than uploading copies into every project. Keep the real files — including `_INDEX.md` — in a Dropbox or Google Drive folder you own, and give each AI project only `_BOOTSTRAP.md`, which carries the exact `_INDEX.md` locator. The AI fetches the index live, then the canonicals it names, so your files never go stale inside a project — keep only the bootstrap in the project; fetch the index and canonicals live.
+Check what the connector can access and what `_INDEX.md` reveals, including names and locations. If either goes beyond your choice for this project, pause before connecting. Otherwise, keep only `_BOOTSTRAP.md` in the project. It points to the live index. The tool reads only relevant files you’ve approved here.
 
-If your tool has **no** connector (or it isn't on your plan), nothing changes: upload the relevant files into the project or chat as usual. Those uploads are copies — after any approved change, update the canonical folder so the copies don't drift. Connector mode is optional; the upload floor always works.
+If a read fails, supply a current temporary copy only for an approved file. When access returns, resume live reads. Keep any unsynced edits for review before removing temporary copies.
 
 ## One-time setup
 
 1. **Create your private folder** (cloud-synced is fine), e.g. `{{SYSTEM_NAME}}`, separate from the scaffold clone. This is the durable home and canonical source of your context.
 2. **Fill the files.** Start small: `identity-and-voice.md`, plus a domain file for each part of your life you want held. Use the templates; replace the placeholders.
-3. **Per tool:** create a project, upload the context files (including `_BOOTSTRAP.md`, `_INDEX.md`, `context-architecture-decisions.md`), and paste the **Project Instructions** block from `chat-tool-settings.md` into the project's instructions field. (Optionally install an account-level block too — see *Chat-tool settings: which block goes where* below.)
+3. **Choose what to share with this project.** Check the bootstrap, index, voice file and architecture decisions too. If any of these expose too much, pause before sharing. For uploads, supply these approved files and the topics you choose. With a connector, follow the bootstrap-only steps above. On disk, point the tool to the approved files.
 
-Repeat step 3 for each tool you use. The files are identical across tools.
+Paste the confirmed **Project Instructions** block into the project’s instructions field. Include the connector line only for connector use. Without projects, supply the approved files and instructions for that chat. Choose separately for each destination.
 
 ---
 
@@ -81,7 +81,7 @@ Repeat step 3 for each tool you use. The files are identical across tools.
 
 Two things you can layer on later — both optional, neither required for the system to work:
 
-- **Import existing context.** If you already have useful context about yourself in another AI tool, an old chat, an exported memory, or a document, you can fold it in instead of starting from scratch. Point the setup (or any later "update my context" conversation) at **one or two high-signal sources**; it will help you extract and consolidate them. Treat whatever comes out as a **draft** — you review and approve what actually lands in your files. Your files are canonical only after you've okayed the content. Agreement across sources is evidence, not proof — your review is the validation step (*synthesis is not validation*).
+- **Import existing context.** Review one or two sources where they are. Before sharing anything, remove passwords, full account numbers, private keys, full home addresses, sensitive records and anything else this tool shouldn’t see. Check extracted text before it leaves the original tool. Treat the result as a draft. Approve what goes into your files separately.
 - **Global behavior preferences.** The project instructions make a tool behave right *inside your project*. If you also want it to treat you consistently *everywhere* in that tool, install the account-level block for that surface — `Claude Chat Settings // Instructions` or `ChatGPT // Personalization // Custom Instructions` from `chat-tool-settings.md` — into the tool's account-wide custom-instructions/preferences area. These are **behavior only — no life facts** (facts stay in your files). They are generated from your `identity-and-voice.md` preferences, but their exact deployed strings are owned durably by `chat-tool-settings.md` — change one there on purpose, then re-paste (see *Chat-tool settings: which block goes where*). The setup guide generates these blocks for you; installing them is optional.
 
 ---
@@ -90,13 +90,13 @@ Two things you can layer on later — both optional, neither required for the sy
 
 You do not need to load every file into every AI project. For a specialized project, upload only the files that project needs. Example: a work project might need `identity-and-voice.md` and `work.md`, but not `family.md` or `health.md`.
 
-Treat every upload as a sharing decision. If a file contains context that does not belong in that project, leave it out.
+Treat every upload and connection as a sharing decision. If even a name, description or link in the index reveals too much, pause and narrow what the project can see first.
 
 ---
 
 ## Daily use
 
-Start a new conversation in any tool's **project**. The bootstrap runs automatically — the AI reads `_BOOTSTRAP.md` → `_INDEX.md` → whatever topic files are relevant, and you don't paste anything at the start. **In no-Projects / chat-local mode there is no project to hold the invocation**, so you supply the relevant context and paste the *Project Instructions* block at the start of each chat where you want the system active.
+Start a new conversation in any tool's **project**. The bootstrap runs automatically — the AI reads `_BOOTSTRAP.md` → `_INDEX.md` → approved topic files needed here, and you don't paste anything at the start. **In no-Projects / chat-local mode there is no project to hold the invocation**, so you supply the approved context and paste the *Project Instructions* block at the start of each chat where you want the system active.
 
 **Is it working? — two failure legs are separate.** If the AI **doesn't know your context in a project** (generic on your specifics, wrong domain), that's a *project-retrieval* problem — most likely the *Project Instructions* block is missing from the project's instructions field, or `_BOOTSTRAP.md` isn't in the project. If instead the AI's **tone/behavior is off everywhere** (across every tool and topic), that's an *account-level behavior* problem — check the account-level block in the tool's Personalization / Instructions field. Diagnose them separately.
 
@@ -104,7 +104,7 @@ Start a new conversation in any tool's **project**. The bootstrap runs automatic
 
 ## Keeping this system current
 
-This system is not finished after setup. When something durable changes, start any conversation in a tool that has these files and say:
+When something durable changes, use a chat approved for that subject. Start with this request.
 
 "Update my context."
 
@@ -117,9 +117,9 @@ The AI should interview you lightly, identify the file that should change, and p
 At the end of a substantive conversation, ask: *"What new content from this conversation should be added to which file? Propose specific edits."* Then:
 
 1. Review the proposed edits — you are the source of truth, not the AI's wording.
-2. Apply them to the file in your offline folder.
-3. Bump the `Last updated:` date.
-4. Re-sync: re-upload the changed file to each tool (delete old, upload new).
+2. Check who can already see the file and index. If the change would reveal too much, pause before saving. Preserve any conflicting edits for review. A newer upload cannot replace the designated source on date alone.
+3. Apply the approved edit once in the designated source and bump its `Last updated` date.
+4. Refresh only uploaded copies still approved for that project. A working connector reads the live files directly.
 
 Skip this and files go stale; stale content is worse than missing content.
 
@@ -127,10 +127,10 @@ Skip this and files go stale; stale content is worse than missing content.
 
 ## When something new emerges
 
-A conversation produces content that fits no existing file → usually the answer is **a new file**, not stuffing it into an old one. Save it offline, upload to each tool, and add a one-line entry to `_INDEX.md` under the right category.
+A new topic starts private. Choose who, if anyone, may receive it. Before adding it to `_INDEX.md`, check whether existing readers would see details they shouldn’t. Keep it out of a shared index until that’s resolved.
 
 ---
 
 ## When a new tool appears
 
-First **classify the new tool's persistent field(s)** as account-level, project-level, or chat-local — the label "Custom Instructions" alone doesn't tell you which. Then map the blocks: copy the context files into the tool's project (or supply them chat-locally), paste the *Project Instructions* block into a **project** field or use it chat-locally, and — only if you want it — paste an **account-level** behavior block into an account-wide field. Verify each pasted field matches its block. The bootstrap pattern is the trick that makes the same files work in any tool. If you ever *can't* map these surfaces at all, the architecture has failed its purpose; the substance is yours, and tools are just rendering environments.
+Decide whether the field applies across your account, within one project or only in this chat. Choose the files this destination may see and follow the matching setup steps above. Put Project Instructions in the project field or supply them in this chat. Only use an account-wide field for optional behavior preferences. Check each installed block against the text you approved.

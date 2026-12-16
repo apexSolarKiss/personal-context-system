@@ -2,7 +2,7 @@
 
 # Project Index // {{SYSTEM_NAME}}
 
-Read this after `_BOOTSTRAP.md` directs you here. This file is the master file map + retrieval protocol. Drill into the relevant file before substantive work.
+Read this after `_BOOTSTRAP.md` directs you here. Listing a file tells you where to find it. Read only files this task needs and the owner has approved for this project or chat. If unsure, ask first.
 
 ---
 
@@ -27,12 +27,12 @@ This is optional. With no connector and no separate canonical folder, the upload
 
 ## Connector read protocol
 
-**Three states.** In **healthy connector mode**, `_INDEX.md` is fetched live at the locator the bootstrap declares — it is not a standing mount — and it then routes the canonicals live. In **temporary connector failure**, name the exact failed locator, ask the user for a current point-in-time copy, resume the live route on recovery, and remove the temporary copy afterward. In **no-connector** mode, the uploaded project files (the index included) are the working set — the upload floor. The numbered steps below apply in cloud-connector mode:
+**Three states.** In healthy connector mode, mount only `_BOOTSTRAP.md` and fetch the approved index live at its exact locator. During temporary failure follow the recovery steps below. Without a connector use the approved project files, including the index.
 
-1. **Read the exact connector locators** named in the file list. Do **not** broad-search the user's cloud storage unless they explicitly ask.
-2. **Fetch the relevant live files through the connector** before substantive work — the same read order the bootstrap directs, sourced live.
-3. **If a locator fails** (connector unavailable, blocked, not on the user's plan), say **which locator failed** and ask the user to upload or paste that file. Do not reconstruct its contents from memory.
-4. **The connector canonical wins over a stale project copy.** If an uploaded copy conflicts with the live file the connector returned, the live file is authoritative.
+1. Use only the exact connector locators for approved files. Never search the whole drive to fill a gap.
+2. Before substantive work fetch only relevant, approved context files. Skip deployment settings.
+3. If an approved file is unavailable, identify the failed locator and ask for a current temporary copy approved for this project. Never reconstruct it from memory.
+4. On recovery, use the live canonical again. Preserve unsynced differences for the owner to reconcile before they remove temporary copies. A newer upload cannot override the designated source.
 5. **A connector read is verification, not write authority.** Propose edits back through the maintenance loop; only write through a connector if the tool explicitly supports it *and* the user asks.
 
 ---
@@ -53,7 +53,7 @@ In cloud-connector mode, add the canonical locator so the AI fetches the right l
 
 ### Identity + voice
 
-- **`identity-and-voice.md`** // reference // who you are at a glance + how the AI should talk to you (tone, formatting, what to challenge, comms conventions). *Read in every conversation.*
+- **`identity-and-voice.md`** // reference // who you are at a glance + how the AI should talk to you (tone, formatting, what to challenge, comms conventions). *Read in each conversation where approved.*
 
 ### Life domains (starter set — keep only what applies)
 
@@ -75,13 +75,13 @@ In cloud-connector mode, add the canonical locator so the AI fetches the right l
 
 ## Retrieval protocol
 
-1. If a request touches anything in the file list above, read the relevant file before substantive work.
-2. For multi-domain requests, pull every relevant file together.
-3. When something changes in a domain, update that file directly + bump its `Last updated` date.
+1. Read only the relevant, approved context files before substantive work.
+2. For multi-domain requests keep the same sharing limits across topics.
+3. Propose changes to the designated source, including its `Last updated` date. Write only when the owner requests it and the tool supports it.
 4. Always-on (account-level) preferences hold **behavior/tone only** — no index pointer. Project invocation (read `_BOOTSTRAP.md` → `_INDEX.md`) is owned by the Project Instructions block; `_BOOTSTRAP.md` owns the exact `_INDEX.md` locator. New substantive content goes into files.
 
 ---
 
 ## Cross-tool deployment
 
-This system can live in more than one tool (e.g. a Claude project and a ChatGPT project) at once. Files are identical across tools — when you update one, update the others. The bootstrap pattern + the pasted Project Instructions block (see `chat-tool-settings.md`) is what guarantees the system invokes itself in each tool. Your offline folder is the durable backup and the canonical source the tools re-sync from. In cloud-connector mode there is less to re-sync: the tools read the one live canonical through the connector, so an approved edit to the cloud file is visible everywhere at once (uploaded copies, if any, are fallbacks to refresh).
+Before changing a live file or this index, check which projects can already read it. Even a name, description or locator can disclose a new topic. Pause if the change would exceed anyone’s approved subset. Update the designated source once and refresh only approved uploaded copies. A new file has no default recipients.

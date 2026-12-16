@@ -3,7 +3,7 @@
 # Identity + voice // {{NAME}}
 
 <!--
-The one file the AI should read in EVERY conversation. Keep it short and high-signal.
+Read this in conversations where the owner has approved it. Keep it short and high-signal.
 Fill the sections below; delete any that don't apply. This is the portable, tool-agnostic
 version of "always-on preferences" — it works even in tools with no built-in memory.
 -->
