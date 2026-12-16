@@ -41,7 +41,7 @@ The upstream repo provides the architecture, templates, and setup interview. **T
 
 Clean model: `personal-context-system` is the method artifact; `{{SYSTEM_NAME}}` is your private implementation; this provenance is the lineage bridge between them.
 
-*Architecture Decision Record (ADR) for a durable personal-context system you own. It explains the storage tiers, the file conventions, the cross-tool bootstrap pattern, and the public/private boundary. Any AI tool reading your context should read this to understand the structure.*
+*Architecture Decision Record (ADR) for a durable personal-context system you own. It explains the storage tiers, the file conventions, the cross-tool bootstrap pattern, and the public/private boundary. Use this file where the owner has approved it.*
 
 ---
 
@@ -99,17 +99,17 @@ The strings you paste into a tool's settings fields are their own layer, with th
 
 Tier 2 says the load-bearing files live "in the tool's project/sources + an offline copy you own." Those two copies can collapse into **one live copy** when your AI tool can connect to your storage.
 
-A context file may live outside the AI project — in Dropbox, Google Drive, or another service the tool reaches through a connector. Then the **cloud file is the canonical file**; the AI project standing-mounts only `_BOOTSTRAP.md` (which carries the `_INDEX.md` locator), fetches `_INDEX.md` and the canonicals live, and any uploaded copy is a mirror or fallback, not the source of truth.
+A context file may live outside the AI project — in Dropbox, Google Drive, or another service the tool reaches through a connector. Then the **cloud file is the canonical file**; the AI project standing-mounts only `_BOOTSTRAP.md` (which carries the `_INDEX.md` locator), fetches the approved `_INDEX.md` and relevant approved files live, and any uploaded copy is a mirror or fallback, not the source of truth.
 
-**The index owns the read path.** The AI reads the exact canonical locators named in `_INDEX.md`, fetches only those files, and reports a connector failure instead of guessing from memory — exact locators, not a broad search of your storage. A connector read is *verification*, not write authority: edits still flow back through the maintenance loop unless the tool explicitly supports writes and you ask for them.
+**The index gives locations.** Before connecting, check that the project may see the index itself, including its descriptions and locators. Pause if the index or the tool’s permissions would expose more. Use exact locators for relevant, approved context files only. Never fetch deployment settings for context or search the whole drive. A read gives no permission to write.
 
-The gain: canonicals don't go stale inside each AI project. The project gets a stable entry surface — the bootstrap — while the index and the files stay in the storage you own: mount the entry point; fetch the map; fetch the canonicals. Optional: with no connector, tier 2 stays exactly as above (project copies + your offline folder).
+Update the cloud source once. Projects that use a connector read approved files there directly. Projects that use uploads need fresh copies of just their approved files.
 
 **Four operating modes.**
-1. *Healthy cloud connector* — standing-mount `_BOOTSTRAP.md` only; it carries the exact `_INDEX.md` locator; fetch the index then the canonicals live; a connector read overrides any stale supplied copy.
-2. *Temporary connector failure* — keep the bootstrap mounted; name the exact failed locator; ask for a current temporary copy; resume the live route on recovery; remove the temporary index after; never guess from memory.
-3. *No connector by design* — the bootstrap-only rule does not apply; upload or supply `_BOOTSTRAP.md` + `_INDEX.md` + the applicable topic files; the index remains required; the upload floor stays fully supported.
-4. *Filesystem-capable* — read `_BOOTSTRAP.md`, `_INDEX.md`, and the canonicals directly from the private folder; no project-mount architecture is required.
+1. *Healthy cloud connector* — mount only `_BOOTSTRAP.md`. Fetch the approved index live at its exact locator, then the approved files the task needs.
+2. *Temporary connector failure* — name the failed locator. Request only a current copy of an approved file. Resume live reads on recovery, preserve any unsynced changes for review and have the owner remove temporary copies.
+3. *No connector by design* — upload or supply the approved bootstrap, index and relevant files. The index remains required.
+4. *Filesystem-capable* — read the approved bootstrap, index and relevant files directly from the private folder.
 
 A non-Markdown standing mount may remain only where a demonstrated tool or connector limitation requires it — explicit, narrow, evidence-based — and it does not restore the index as a standing mount.
 
@@ -153,10 +153,10 @@ Tools differ in how they load project files:
 Writing one version per tool would destroy the single-source-of-truth property. The bootstrap pattern solves it instead with three thin components:
 
 1. **The Project Instructions block**, pasted into the tool's **project** instructions field — or, where a tool has no projects, supplied as chat-local invocation at the start of a chat — is the mechanism that reliably runs the bootstrap every conversation. ~2 sentences: *"At the start of every conversation, read `_BOOTSTRAP.md` first and follow it."* This is **project invocation**, distinct from account-wide personalization (which is behavior-only); do not install project invocation into an account-wide field.
-2. **`_BOOTSTRAP.md`** (a context file) — directs the read order: `_BOOTSTRAP.md` → `_INDEX.md` → topic files. Identical across every tool.
-3. **`_INDEX.md` + topic files** — the substantive system. The bootstrap just guarantees they get read.
+2. **`_BOOTSTRAP.md`** directs the read order from bootstrap to index to approved topic files.
+3. **`_INDEX.md` + topic files** supply the context chosen for this project.
 
-The redundancy in auto-loading tools is a small, harmless cost; the reliability gain in retrieval tools is the value. The same files now work in any tool, present or future.
+Some tools automatically load every uploaded file. Check what the whole set reveals before sharing it.
 
 ---
 
@@ -200,20 +200,20 @@ A grant scoped to `inheritable/` exposes zero private files because they live on
 When memory, files, and conversation disagree:
 
 1. **A file wins over always-on preferences.** Files are your maintained source of truth; built-in preferences/memory are lossy behavioral compression.
-2. **The most recent dated copy wins.** If two copies drift, the newer timestamp is authoritative.
-3. **The in-file header wins over the filename.** The header is what the AI reads.
-4. **A connector-read canonical wins over an uploaded project copy.** In cloud-connector mode, the live file the connector returns beats a possibly-stale mirror uploaded into the project.
+2. **Use the designated source.** Use the live canonical when available. An uploaded copy cannot overrule it, even with a later date.
+3. **Compare dates only between copies of equal authority.** Use the date inside the file over a date in the filename.
+4. **Preserve unsynced changes.** Show the owner any conflicts between approved copies and let them reconcile differences before either copy is replaced or removed.
 
 ---
 
 ## Retrieval protocol (default AI behavior)
 
-1. Read `_INDEX.md` first in any new conversation.
-2. Read the relevant topic file before doing substantive work in its domain.
-3. For multi-domain requests, pull every relevant file.
-4. When something changes in a domain, update that file directly + bump its `Last updated` date.
+1. Start with the approved `_BOOTSTRAP.md`, then `_INDEX.md`.
+2. Read only context files needed for the task and approved here. If approval is unclear, ask before reading.
+3. Keep those limits for multi-domain requests and exclude deployment settings.
+4. Propose the change and date. Write only on the owner’s explicit request with a tool that supports it.
 5. Always-on (account-level) preferences hold **behavior/tone only** — no life facts, no index pointer. Project invocation (read `_BOOTSTRAP.md` → `_INDEX.md`) is owned by the Project Instructions block, and `_BOOTSTRAP.md` owns the exact `_INDEX.md` locator. New substantive content goes into **files**.
-6. **"Remember this" guard.** Any request to remember/save a *substantive* fact (about people, finances, plans, records — not a behavioral instruction) requires reading the relevant file *first*. If the fact is already there, say so and stop. Saving substantive facts to a tool's built-in memory is the exception; the file is the destination.
+6. **"Remember this" guard.** Any request to remember/save a *substantive* fact (about people, finances, plans, records — not a behavioral instruction) requires reading the relevant approved file *first*. If it’s outside this project’s scope, pause and direct the owner to an appropriate private setting. If the fact is already there, say so and stop. Saving substantive facts to a tool's built-in memory is the exception; the file is the destination.
 
 ---
 
@@ -222,13 +222,13 @@ When memory, files, and conversation disagree:
 When new information arrives, ask:
 
 1. **Behavioral or substantive?** Behavioral (how to engage, write, decide) → always-on-preference candidate. Substantive (facts, decisions, plans, records) → file candidate.
-2. **If substantive: does a file already exist for this domain?** Yes → update it + bump the date. No → create a new file and add it to `_INDEX.md`.
+2. **If substantive, does a file already exist?** Propose a dated edit or a new private file. Before adding an index entry, check what it would reveal to existing readers. New topics have no default recipients.
 3. **If behavioral: would I want this in *every* conversation across all contexts?** Yes → an always-on preference (if your tool supports them). No → reconsider; it probably doesn't belong there.
 4. **If unsure → default to a file.** Always-on preferences are the more limited resource.
 
-**End-of-thread habit:** at the end of a substantive conversation, ask the AI *"what new content should be added to which file? Propose specific edits."* Review (you are the source of truth), apply offline, bump the date, re-sync to each tool. Skipping this is how files go stale and thread thinking gets lost.
+**End-of-thread habit.** Ask for specific edits. Review what each affected project can see before saving. Update the designated source once, bump its date and refresh only approved uploads.
 
-**Imported / extracted context is draft source material, not truth.** Context pulled in from another AI tool, an old chat, a memory export, or a document is *evidence*, not canon — it may be partial, stale, inferred, or contradictory. Before any of it lands in a file, confirm the uncertain, sensitive, contradictory, inferred, or single-source items. It becomes canonical only after you review it: the tool proposes, you approve. **Synthesis is not validation** — organizing sources into a clean draft is not the same as confirming it; agreement across sources is evidence, not proof.
+**Imported material starts as a draft.** Review and redact the material at its source before transferring anything. An extraction may be incomplete, stale or inferred. Confirm what to keep, resolve contradictions and omit anything you don’t want saved. Agreement across sources is evidence. Only your review establishes what belongs in your files.
 
 ---
 
@@ -240,7 +240,7 @@ When an artifact is **finalized, locked, or approved**, persist it deliberately 
 - **Finalization triggers the review — not every output.** The trigger is a *finalized, durable* artifact; ephemeral one-offs are not filed.
 - **Persist = route to its canonical home**, not "dump to a scratch/outputs folder":
   - a **repo deliverable** lives in its repo;
-  - a **context edit** becomes a transit copy for loading into the relevant project;
+  - a **context edit** belongs in the designated source, with a transit copy only for an approved upload.
   - a **loose durable artifact** with no repo home goes to the system's scratch / outputs location;
   - an **ephemeral one-off** is not filed.
 - **Check the home before writing.** Inspect what's already there; decide update vs. no-op vs. new artifact — so you don't duplicate something already versioned.

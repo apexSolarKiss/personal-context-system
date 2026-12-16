@@ -2,7 +2,7 @@
 
 # Bootstrap // {{SYSTEM_NAME}}
 
-Read this first in any new conversation in this project. It directs you to the rest of the system.
+Read this first in any new conversation. Use only the files the owner approves for this project or chat. This includes the index itself. If approval is unclear, ask before reading. Never fetch `chat-tool-settings.md` for context.
 
 **Index locator (healthy connector mode).** In cloud-connector mode this bootstrap is the sole standing Markdown mount, and it carries the exact locator for the live `_INDEX.md`:
 
@@ -17,15 +17,15 @@ Connector-mode setup is not complete until this locator is filled. In no-connect
 
 1. **`_INDEX.md`** // the master file map + retrieval protocol. **Read or fetch it according to the active storage mode:** in healthy connector mode, fetch it live at `INDEX_CANONICAL_LOCATOR` — do not assume it is mounted; in no-connector or filesystem mode, read the project or local copy. It tells you which file covers which domain and when to pull which file.
 2. **`context-architecture-decisions.md`** // the ADR. Read this if you need to understand *why* the system is structured this way — the storage tiers, the source-of-truth hierarchy, and the file convention.
-3. **Topic-specific files** as directed by `_INDEX.md` for the current request.
+3. **Topic-specific files** approved for this project and relevant to this request.
 
 ---
 
 ## Core rules
 
 - **Files are source of truth.** If something in conversation conflicts with a file, surface the conflict; don't silently smooth it over.
-- **Connector-backed canonicals — bootstrap-only standing mount (healthy connector mode).** `_BOOTSTRAP.md` is the sole standing Markdown mount. Fetch `_INDEX.md` live at `INDEX_CANONICAL_LOCATOR` before substantive work, then fetch the relevant topic canonicals by the **exact connector locators** the index declares — the live file is the source of truth, not any uploaded copy. Do **not** broad-search cloud storage for the index, and do **not** rely on a stale, permanently-mounted index. If the connector is unavailable or a locator fails, name the exact failed locator and ask the user for a current copy; don't fall back to memory or a stale project copy. **Never claim you read a cloud file unless the connector actually returned it.**
-- **Apply the voice + style conventions** in `{{VOICE_FILE}}` (e.g. `identity-and-voice.md`). [example: tone, formatting conventions, what to challenge vs. accept, how to handle outbound communication]
+- **Healthy connector mode.** Mount only `_BOOTSTRAP.md`. Fetch the approved `_INDEX.md` live at `INDEX_CANONICAL_LOCATOR` before substantive work, then only relevant, approved files by exact locator. Never search broadly, guess from memory or rely on stale uploads. If a read fails, identify the failed locator and request a current, approved temporary copy of that file. On recovery resume live reads. Preserve conflicting edits for the owner before they remove temporary copies. **Never claim a cloud read the connector didn’t return.**
+- **Apply the voice + style conventions** in the approved `{{VOICE_FILE}}` (e.g. `identity-and-voice.md`). [example: tone, formatting conventions, what to challenge vs. accept, how to handle outbound communication]
 - **Distinguish tool facts from reader instructions.** Tool-specific behavior names the tool; instructions telling you what to do are written tool-agnostically (imperative or "the AI") so the same files work in any tool. See the ADR.
 - **Use explicit artifact-lifecycle verbs.** Do not use `cut` for creating, revising, saving, snapshotting, routing, superseding, retiring, or deleting drafts, files, versions, changes, or handoffs. Name the actual operation.
 
@@ -33,7 +33,7 @@ Connector-mode setup is not complete until this locator is filled. In no-connect
 
 ## Maintenance loop
 
-When substantive new content emerges in a conversation that should persist, at end of thread: propose specific edits to the relevant file. {{NAME}} reviews and applies manually. New domains may warrant new files; the ADR governs that decision.
+At the end of a substantive conversation, propose specific edits. {{NAME}} reviews them and either applies them or explicitly asks a capable tool to write. Before any change, check who can see the file and its index entry. Pause if either would reveal more than intended. New topics have no default recipients.
 
 **Persist finalized artifacts deliberately.** When an artifact is finalized, locked, or approved, route it to its canonical home and check that home before writing — a locked artifact left only in chat is one closed tab from lost, and a reflex copy duplicates what may already be canonical. Supersede means history, not erasure: with filesystem access, snapshot before overwriting where the system defines an archive folder (Git history serves this for repo files); chat-only tools propose, the user performs. Full rule: the ADR's *Persisting durable artifacts (routed export)*.
 

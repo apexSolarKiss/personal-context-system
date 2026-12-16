@@ -6,7 +6,7 @@
 A generic content-file skeleton. Copy this for each domain of your life you want the AI to hold
 (e.g. household, finances, a project, family, health). Keep one domain per file.
 Replace the headings below with the structure that fits the domain. Keep it factual and current.
-When something changes, edit here and bump the date above.
+Propose changes here, including a new date. Check who can see the file before saving.
 -->
 
 ## What this file holds

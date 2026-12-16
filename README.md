@@ -27,17 +27,19 @@ The complete set also includes `_BOOTSTRAP.md`, `_INDEX.md`, `context-architectu
 
 ## Use your files
 
-**In a project** // Upload `_BOOTSTRAP.md`, `_INDEX.md`, the architecture decisions, your voice file and the topic files you want the project to use. Paste the **Project Instructions** block from `chat-tool-settings.md` into the project’s instructions.
+Choose what each project or chat may see. Check the bootstrap, index and voice file too. Even an index entry can reveal a private topic or its location. If a required file or the tool’s permissions would expose more than you intend, pause and narrow access before sharing.
 
-**In a single chat** // If your tool has no projects, supply the same files and paste the Project Instructions block at the start of each chat where you want this context.
+**In a project using uploads** // Supply the approved `_BOOTSTRAP.md`, `_INDEX.md`, architecture decisions, voice file and chosen topic files. Paste the **Project Instructions** block from `chat-tool-settings.md` into the project’s instructions.
 
-**With a cloud connector** // If your project can read your private Dropbox or Drive folder, you can keep just `_BOOTSTRAP.md` in the project. Put the exact location of `_INDEX.md` in the bootstrap, list the other file locations in the index and include the connector line in Project Instructions. If access fails, ask which file the tool couldn’t read and supply a current copy. Resume live reads and remove the temporary copy when access returns.
+**In a single chat** // Choose the files for that chat and supply the approved set with the Project Instructions block each time.
 
-**On disk** // A tool with access to your private folder can read `_BOOTSTRAP.md` there and follow the index to the relevant files.
+**With a cloud connector** // Mount only `_BOOTSTRAP.md`. Put the exact location of the approved `_INDEX.md` there and include the connector line in Project Instructions. Use live reads only for the files this project needs and may see. If access fails, supply a current temporary copy only for an approved file. On recovery, resume live reads, preserve any unsynced changes for review and remove temporary copies.
+
+**On disk** // Direct the tool to the approved bootstrap and index. Limit reads to the approved files needed for the task.
 
 **Account settings are optional.** The Claude and ChatGPT account blocks cover behavior only. Keep personal facts in your files. You paste each chosen block into its named field and check that the text matches. Keep `chat-tool-settings.md` for reference and leave it out of project sources.
 
-When something changes, say **“Update my context.”** Review the proposed edit, save it to your own folder and refresh any uploaded copies.
+When something changes, say **“Update my context.”** Review the proposed edit. Before saving, check who can already read the file and index. Preserve conflicting edits for review, update the designated source once and refresh only approved uploads. Choose who, if anyone, should receive each new topic.
 
 ## Inside the repository
 
@@ -51,14 +53,22 @@ When something changes, say **“Update my context.”** Review the proposed edi
 
 Earlier systems still work. No migration is required. Since v0.8.0 the system distinguishes context, instructions and historical records. One folder remains the default. You can separate those roles later and reverse that choice. Keep generated files outside the public checkout, even if you use a clone for setup.
 
+**Optional sharing check for existing systems** // Downloads leave your files and settings alone. For each project or chat, review the bootstrap, index, Project Instructions, connector line and, where present, `context-architecture-decisions.md` and `how-to-use-this-system.md`. Check what the index reveals and what permissions allow. Pause if either exposes too much.
+
+- Limit reads, temporary copies and upload refreshes to approved files needed there. Reading gives no permission to write. The designated live source takes precedence even over a newer upload. Preserve unsynced edits for review.
+- Keep the old text as private history. Approve exact changes before saving or installing them. Never regenerate settings automatically. Keep account preferences behavior-only, without an index pointer. If you use `chat-tool-settings.md`, record approved settings there and verify each field after pasting.
+
+For a sharing check alone, stop here. No new interview or rebuild is needed.
+
 <details>
 <summary>Optional settings upgrade for systems built with v0.6.0 or earlier</summary>
 
-Ask your tool to follow the migration in Step 5 of the setup prompt.
+Use Step 5 of [the setup prompt in this checkout](SETUP-PROMPT.md). Older copies may tell you to reuse instructions unchanged.
 
-1. Create `chat-tool-settings.md` in your private folder. Keep your existing bootstrap text as the Project Instructions block. Generate the two behavior-only account blocks from confirmed preferences in `identity-and-voice.md`. Review and confirm all three strings separately.
-2. If the bootstrap is in an account field, move it to project instructions or use it per chat, then remove it from the account field. Keep it global only if you explicitly choose and document a single-field exception.
-3. List the settings file under deployment in `_INDEX.md`, update the owner’s manual where applicable and keep any old `project-instructions.md` as history. Install only your chosen blocks and verify each field.
+1. Complete the sharing check above, including your architecture decisions and manual if present. Keep any `project-instructions.md` as private history.
+2. Use the approved wording for Project Instructions in `chat-tool-settings.md`. Generate the two behavior-only account blocks from confirmed preferences in `identity-and-voice.md`. Review and confirm all three strings separately.
+3. If the bootstrap is in an account field, move the approved instructions to the project or supply them per chat, then remove the old text from the account field. Keep an account-wide instruction only if you explicitly choose and document a single-field exception that respects your sharing limits.
+4. List the settings file under deployment in `_INDEX.md`. Apply the approved edits to your architecture decisions and manual where applicable. Install only your chosen blocks and verify each field. Stop here without a new interview or rebuild.
 
 </details>
 
