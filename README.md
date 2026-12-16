@@ -49,7 +49,7 @@ When something changes, say **“Update my context.”** Review the proposed edi
 
 ## Release + upgrades
 
-**Current release** // [`v0.8.1`](https://github.com/apexSolarKiss/personal-context-system/tree/v0.8.1). This patch clarifies the template check, the optional clone, file delivery and how to use your context in a new chat. Use the setup file at that tag to reproduce this version. The download above follows `stable`.
+**Version v0.8.2** // The setup prompt in this checkout asks you to check what each project may see, including the index. It directs the tool to preserve those choices and flag conflicting edits for review. The download above follows [`stable`](https://github.com/apexSolarKiss/personal-context-system/tree/stable) and may differ from this checkout. For a specific release, open its [tag](https://github.com/apexSolarKiss/personal-context-system/tags) and use the setup file there.
 
 Earlier systems still work. No migration is required. Since v0.8.0 the system distinguishes context, instructions and historical records. One folder remains the default. You can separate those roles later and reverse that choice. Keep generated files outside the public checkout, even if you use a clone for setup.
 
